@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Technology Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        .timeline-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .era-button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: white;
+            color: #64748b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .era-button:hover {
+            background: #f1f5f9;
+        }
+
+        .era-button.active {
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .content-card {
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            transition: all 0.5s;
+        }
+
+        .era-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .era-info h2 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .era-info p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        .era-content {
+            margin-bottom: 30px;
+        }
+
+        .era-content h3 {
+            font-size: 1.5rem;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .era-content p {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .developments h4 {
+            font-size: 1.25rem;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .development-item {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .development-header {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .year-badge {
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .development-text h5 {
+            color: #1e293b;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .development-text p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .principles {
+            margin-top: 30px;
+        }
+
+        .principles h4 {
+            font-size: 1.25rem;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .principles-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .principle-badge {
+            background: rgba(255,255,255,0.8);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover {
+            box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+        }
+
+        .page-indicator {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .tle-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .tle-section h3 {
+            font-size: 1.75rem;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .tle-section > p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .tle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tle-card {
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .tle-card h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .tle-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Color schemes for each era */
+        .amber { background: #f59e0b; }
+        .blue { background: #3b82f6; }
+        .purple { background: #a855f7; }
+        .green { background: #10b981; }
+        .rose { background: #f43f5e; }
+
+        .bg-amber { background: linear-gradient(to bottom right, #fef3c7, #fed7aa); }
+        .bg-blue { background: linear-gradient(to bottom right, #dbeafe, #bfdbfe); }
+        .bg-purple { background: linear-gradient(to bottom right, #fae8ff, #f5d0fe); }
+        .bg-green { background: linear-gradient(to bottom right, #d1fae5, #a7f3d0); }
+        .bg-rose { background: linear-gradient(to bottom right, #ffe4e6, #fecdd3); }
+
+        .tle-blue { background: linear-gradient(to bottom right, #dbeafe, #bfdbfe); }
+        .tle-purple { background: linear-gradient(to bottom right, #fae8ff, #f5d0fe); }
+        .tle-green { background: linear-gradient(to bottom right, #d1fae5, #a7f3d0); }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.75rem; }
+            .era-info h2 { font-size: 1.5rem; }
+            .content-card { padding: 25px; }
+            .nav-button span { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Educational Technology Timeline</h1>
+            <p>Explore the evolution from ancient writing to AI-powered learning</p>
+        </div>
+
+        <div class="timeline-nav" id="timelineNav"></div>
+        <div id="content"></div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn">
+                <span>◀</span>
+                <span>Previous Era</span>
+            </button>
+            <div class="page-indicator" id="pageIndicator"></div>
+            <button class="nav-button" id="nextBtn">
+                <span>Next Era</span>
+                <span>▶</span>
+            </button>
+        </div>
+
+        <div class="tle-section">
+            <h3>Impact on Technology and Livelihood Education (TLE)</h3>
+            <p>Educational technology has expanded TLE's potential by providing simulation tools, virtual laboratories, e-commerce platforms for student enterprises, and digital portfolios for showcasing student work.</p>
+            <div class="tle-grid">
+                <div class="tle-card tle-blue">
+                    <h4>Traditional Skills</h4>
+                    <p>Home economics, industrial arts, agriculture, and business</p>
+                </div>
+                <div class="tle-card tle-purple">
+                    <h4>Digital Integration</h4>
+                    <p>Digital literacy, virtual labs, and simulation tools</p>
+                </div>
+                <div class="tle-card tle-green">
+                    <h4>Future Ready</h4>
+                    <p>Entrepreneurial thinking and technological fluency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const eras = [
+            {
+                id: 0,
+                title: "Pre-20th Century",
+                period: "3200 BCE - 1900s",
+                icon: "📚",
+                color: "amber",
+                bgColor: "bg-amber",
+                headline: "Early Educational Tools",
+                description: "The foundations of educational technology began with writing systems and the printing press, establishing principles that still guide educational innovation today.",
+                developments: [
+                    { year: "3200 BCE", event: "Writing systems invented in Mesopotamia", impact: "First major educational technology for knowledge preservation" },
+                    { year: "1440", event: "Gutenberg's Printing Press", impact: "Democratized access to information and textbooks" }
+                ],
+                principles: ["Accessibility", "Scalability", "Enhancement of cognitive capabilities"]
+            },
+            {
+                id: 1,
+                title: "Audio-Visual Era",
+                period: "1920s - 1950s",
+                icon: "📻",
+                color: "blue",
+                bgColor: "bg-blue",
+                headline: "The Rise of Multimodal Learning",
+                description: "Audio-visual technologies acknowledged that students learn through various sensory channels, expanding beyond text-based instruction.",
+                developments: [
+                    { year: "1913", event: "Edison predicts motion pictures in education", impact: "Recognition of technology's potential to enhance learning" },
+                    { year: "1920s", event: "Radio broadcasts in education", impact: "Brought educational content into homes and classrooms" },
+                    { year: "1950s", event: "Educational television emerges", impact: "Introduced visual learning experiences" }
+                ],
+                principles: ["Multimodal learning", "Multiple sensory channels", "Mass distribution of content"]
+            },
+            {
+                id: 2,
+                title: "Computer Revolution",
+                period: "1960s - 1980s",
+                icon: "💻",
+                color: "purple",
+                bgColor: "bg-purple",
+                headline: "Computational Power Enters Education",
+                description: "Mainframe and personal computers marked a watershed moment, establishing concepts like individualized instruction and adaptive learning.",
+                developments: [
+                    { year: "1960s", event: "PLATO system at University of Illinois", impact: "Pioneered computer-based education with interactive lessons" },
+                    { year: "1980s", event: "Personal computers introduced", impact: "Brought computational power directly to students and teachers" }
+                ],
+                principles: ["Individualized instruction", "Adaptive learning", "Computer as cognitive tool"]
+            },
+            {
+                id: 3,
+                title: "Internet Era",
+                period: "1990s - 2000s",
+                icon: "🌐",
+                color: "green",
+                bgColor: "bg-green",
+                headline: "Digital Learning Goes Global",
+                description: "The internet fundamentally transformed educational technology, shifting from supplementary tool to integral infrastructure for education.",
+                developments: [
+                    { year: "1990s", event: "World Wide Web transforms education", impact: "Made e-learning and digital resources prevalent" },
+                    { year: "2001", event: "MIT OpenCourseWare initiative", impact: "Democratized access to high-quality educational content globally" },
+                    { year: "2000s", event: "LMS platforms (Blackboard, Moodle)", impact: "Integrated platforms for course delivery and assessment" }
+                ],
+                principles: ["Global accessibility", "Integrated platforms", "Technology as infrastructure"]
+            },
+            {
+                id: 4,
+                title: "Contemporary Era",
+                period: "2010s - Present",
+                icon: "📱",
+                color: "rose",
+                bgColor: "bg-rose",
+                headline: "AI, Mobile, and Immersive Learning",
+                description: "Current educational technology features mobile learning, AI-driven personalization, and immersive technologies, with the pandemic making online learning mainstream.",
+                developments: [
+                    { year: "2010s", event: "Mobile learning revolution", impact: "Learning anytime, anywhere on personal devices" },
+                    { year: "2010s+", event: "Artificial Intelligence integration", impact: "Personalized adaptive learning systems" },
+                    { year: "2020+", event: "VR/AR in education", impact: "Immersive experiences for hands-on skill development" },
+                    { year: "2020", event: "COVID-19 pandemic", impact: "Accelerated digital transformation in education" }
+                ],
+                principles: ["Personalization", "Immersive experiences", "Cloud collaboration", "Hybrid learning"]
+            }
+        ];
+
+        let currentEra = 0;
+
+        function renderTimeline() {
+            const nav = document.getElementById('timelineNav');
+            nav.innerHTML = eras.map((era, index) => `
+                <button class="era-button ${currentEra === index ? 'active ' + era.color : ''}" onclick="goToEra(${index})">
+                    ${era.period}
+                </button>
+            `).join('');
+        }
+
+        function renderContent() {
+            const era = eras[currentEra];
+            const content = document.getElementById('content');
+            
+            content.innerHTML = `
+                <div class="content-card ${era.bgColor}">
+                    <div class="era-header">
+                        <div class="icon-circle ${era.color}">
+                            <span style="font-size: 32px;">${era.icon}</span>
+                        </div>
+                        <div class="era-info">
+                            <h2>${era.title}</h2>
+                            <p>${era.period}</p>
+                        </div>
+                    </div>
+
+                    <div class="era-content">
+                        <h3>${era.headline}</h3>
+                        <p>${era.description}</p>
+                    </div>
+
+                    <div class="developments">
+                        <h4>Key Developments</h4>
+                        ${era.developments.map(dev => `
+                            <div class="development-item">
+                                <div class="development-header">
+                                    <span class="year-badge ${era.color}">${dev.year}</span>
+                                    <div class="development-text">
+                                        <h5>${dev.event}</h5>
+                                        <p>${dev.impact}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="principles">
+                        <h4>Core Principles</h4>
+                        <div class="principles-list">
+                            ${era.principles.map(p => `<span class="principle-badge">${p}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('pageIndicator').textContent = `${currentEra + 1} of ${eras.length}`;
+        }
+
+        function goToEra(index) {
+            currentEra = index;
+            renderTimeline();
+            renderContent();
+        }
+
+        function nextEra() {
+            currentEra = (currentEra + 1) % eras.length;
+            renderTimeline();
+            renderContent();
+        }
+
+        function prevEra() {
+            currentEra = (currentEra - 1 + eras.length) % eras.length;
+            renderTimeline();
+            renderContent();
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', prevEra);
+        document.getElementById('nextBtn').addEventListener('click', nextEra);
+
+        // Initial render
+        renderTimeline();
+        renderContent();
+    </script>
+</body>
+</html>
